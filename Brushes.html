@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Paletts | Brushes</title>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <link rel="stylesheet" href="Brushes.css">
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        *{
+           margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+    cursor: none;  
+        }
+                     nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            width: 100%;
+            z-index: 1000;
+            transition: 0.5s;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+}
+        
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+        }
+        /* Body Styles */
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+              background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+.toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+}
+
+.modal-box h3{
+    font-size:28px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:10px;
+}
+.close{
+    margin-top:25px;
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:25px;
+    background:#333;
+    cursor:pointer;
+}
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+:root{
+  --accent: #7c1e07;
+    --bg:#0e0e0e;
+    --card:#161616;
+    --text:#ffffff;
+    --muted:#bdbdbd;
+}
+
+.light{
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --text:#111111;
+    --muted:#555555;
+}
+@media(max-width:900px){
+    .acrylic-section{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:550px){
+    .acrylic-section{grid-template-columns:1fr;}
+}
+
+        /* Heading Styles */
+        h1 {
+            font-size: 48px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #ff6f91, #ff6f91, #caa9ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+        /* Grid Container */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            padding: 40px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Card Styles */
+        .card {
+            background: #0b0b0b;
+            border-radius: 16px;
+            padding: 20px;
+            color: #fff;
+            transition: all 0.3s ease;
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* Image Styles */
+        .card-image {
+            width: 100%;
+            height: 220px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(202, 169, 255, 0.6);
+        }
+
+        .card:hover .card-image img {
+            transform: scale(1.1);
+        }
+
+        /* Text Styles */
+        .card h3 {
+            font-size: 16px;
+            font-weight: 500;
+            line-height: 1.4;
+            margin: 5px 0;
+        }
+
+        .price {
+            color: #caa9ff;
+            font-weight: 600;
+            font-size: 18px;
+        }
+
+        /* Hover Effect on Card */
+        .card:hover h3 {
+            color: #ff6f91;
+        }
+
+        /* Require Button */
+.require-btn {
+    margin-top: 12px;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(45deg, #ff6f91, #caa9ff);
+    color: #000;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.require-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px rgba(255, 111, 145, 0.7);
+}
+.close{
+    cursor: pointer;
+}
+    </style>
+</head>
+
+<body>
+
+  <main>
+  <div id="cursor"></div>
+        <nav>
+        <div id="logo">
+            <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Paletts">
+        </div>
+        <ul>
+        <li class="dropdown">
+    <a href="index.html">Artworks ▾</a>
+    <ul class="dropdown-menu">
+        <li><a href="abstractart.html">Abstract Painting</a></li>
+        <li><a href="flower.html">Flower Painting</a></li>
+        <li><a href="nature.html">Nature Painting </a></li>
+        <li><a href="landscape.html">Landscape Painting</a></li>
+        <li><a href="figurative.html">Figurative Painting</a></li>
+        <li><a href="religion.html">Religious Painting</a></li>
+    </ul>
+</li>
+        <li><a href="Artist.html">Artists</a></li>
+        <li><a href="Brushes.html">Brushes</a></li>
+        <li><a href="Exibition&Events.html">Exhibitions & Events</a></li>
+        <li><a href="Gallery2.html">Galleries</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="About E-Project.html">About Us</a></li>
+        <li><a href="#" class="inquire-btn">Add to Cart</a></li>
+        </ul>
+        </nav>
+  <main>
+  <div class="toggle" id="toggle">🌙</div>
+<section>
+  <br><br><br><h1>B R U S H E S</h1>
+
+    <div class="container">
+
+        <!-- Card 1 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/jkhk.jpg" alt="Brush">
+            </div>
+            <h3>Daler Rowney Graduate Angle Shader</h3>
+            <div class="price">PKR 1,030</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart
+</button>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/52041.jpg" alt="Brush">
+            </div>
+            <h3>Daler Rowney Graduate Bright Brush</h3>
+            <div class="price">PKR 710</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart
+</button>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/georgian-brush-g48.jpg" alt="Brush">
+            </div>
+            <h3>Georgian Long Flat G48 Brush (4pcs)</h3>
+            <div class="price">PKR 490</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart
+</button>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/dal_system-3-short-flat-grp-x4_1080px__41047.jpg" alt="Brush">
+            </div>
+            <h3>System 3 Long Flat G48 Brush (4pcs)</h3>
+            <div class="price">PKR 950</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart
+</button>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/Daler-RowneyGraduateWhiteGoatOvalWashBrush.webp" alt="Brush">
+            </div>
+            <h3>Daler Rowney Oval Wash Brush</h3>
+            <div class="price">PKR 1,200</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart
+</button>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/Daler-Rowney-Graduate-Goat-Hairs-Round-Mop-Brushes.webp" alt="Brush">
+            </div>
+            <h3>Daler Rowney Round Mop Brush</h3>
+            <div class="price">PKR 1,320</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart
+</button>
+        </div>
+
+        <!-- Card 7 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/51irTBGDe2S.jpg" alt="Brush">
+            </div>
+            <h3>Mont Marte Gouache Brush Set </h3>
+            <div class="price">PKR 3,200</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+   Add to Cart
+</button>
+        </div>
+
+        <!-- Card 8 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/Mont_Marte_Taklon_Brush_Set_in_Wallet_11-Mont_Marte-32d81-215829.jpg" alt="Brush">
+            </div>
+            <h3>Mont Marte Oil Brush Set (11pcs)</h3>
+            <div class="price">PKR 2,740</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+   Add to Cart
+</button>
+        </div>
+
+        <!-- Card 9 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/classsicbrush.webp" alt="Brush">
+            </div>
+            <h3>Brush Brand Kashees Classic Set</h3>
+            <div class="price">PKR 1,450</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart</button>
+        </div>
+
+        <!-- Card 10 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/4.webp" alt="Brush">
+            </div>
+            <h3>Mastering 6 Paint Brush Shapes</h3>
+            <div class="price">PKR 850</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart</button>
+        </div>
+
+        <!-- Card 11 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/artmaster-watercolour-brushes-pearl-flat-series-22-2774-p.jpg" alt="Brush">
+            </div>
+            <h3>Art Master Pro Flat Brush</h3>
+            <div class="price">PKR 1,800</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart </button>
+        </div>
+
+        <!-- Card 12 -->
+        <div class="card">
+            <div class="card-image">
+                <img src="assets/28efdf08666d39a6256748da4c8235da.jpg" alt="Brush">
+            </div>
+            <h3>Pro Artist Round Brush Set </h3>
+            <div class="price">PKR 2,500</div>
+            <button class="require-btn" onclick="requireItem('Daler Rowney Graduate Angle Shader')">
+    Add to Cart </button>
+        </div>
+
+    </div>
+    </section>
+    </main>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Pallets Logo">
+      <p>Connecting art, artists, and collectors worldwide.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <a href="Artist.html">Artists</a>
+      <a href="Brushes.html">Brushes</a>
+      <a href="Gallery2.html">Galleries</a>
+      <a href="Exibition&Events.html">Exhibitions & Events</a>
+      <a href="About E-Project.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="Contact.html">FAQs</a>
+      <a href="Terms & Conditions.html">Terms & Conditions</a>
+      <a href="privacy policy .html">Privacy Policy</a>
+    </div>
+
+    <!-- CONNECT (MISSING SECTION) -->
+   <div class="footer-section social">
+  <h4>Connect</h4>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</div>
+    <!-- Message -->
+    <div class="footer-section">
+      <h4>Send a Message</h4>
+      <textarea placeholder="Write your message..."></textarea> <br><br>
+      <button>Send</button>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 Divine Pallets. All Rights Reserved.
+  </p>
+</footer>
+  <div class="modal" id="modal">
+<div class="modal-box">
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<div class="close" id="close">Close</div>
+</div>
+</div>
+<script>
+
+document.getElementById("toggle").onclick=()=>{
+    document.body.classList.toggle("light");
+};
+const cards=document.querySelectorAll(".art-card");
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+
+
+const modal=document.getElementById("modal");
+const mName=document.getElementById("mName");
+const mRole=document.getElementById("mRole");
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        modal.style.display="flex";
+        mName.innerText=card.dataset.name;
+        mRole.innerText=card.dataset.role;
+    };
+});
+
+document.getElementById("close").onclick=()=>{
+    modal.style.display="none";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+cards.forEach(card => {
+  const btn = document.createElement("button");
+  btn.innerText = "Add to Cart";
+  btn.className = "add-to-cart";
+
+  btn.onclick = (e) => {
+    e.stopPropagation(); // prevents modal opening
+    alert("Added to cart!");
+  };
+
+  card.querySelector(".card-content").appendChild(btn);
+});
+
+</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+         document.querySelectorAll('a, .art-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            item.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+    </script>  
+<script>
+/* ===== RESPONSIVE NAVBAR USING JS ===== */
+
+const nav = document.querySelector("nav");
+const navList = nav.querySelector("ul");
+
+/* Create hamburger icon */
+const hamburger = document.createElement("div");
+hamburger.innerHTML = "☰";
+hamburger.style.fontSize = "26px";
+hamburger.style.cursor = "pointer";
+hamburger.style.color = "#fff";
+hamburger.style.display = "none";
+hamburger.style.zIndex = "10001";
+
+nav.appendChild(hamburger);
+
+/* Toggle menu on click */
+hamburger.addEventListener("click", () => {
+  navList.classList.toggle("show-menu");
+});
+
+/* Responsive handler */
+function responsiveNav() {
+  if (window.innerWidth <= 900) {
+    hamburger.style.display = "block";
+
+    navList.style.display = "none";
+    navList.style.flexDirection = "column";
+    navList.style.position = "absolute";
+    navList.style.top = "80px";
+    navList.style.right = "5%";
+    navList.style.width = "260px";
+    navList.style.background = "rgba(0,0,0,0.95)";
+    navList.style.padding = "20px";
+    navList.style.borderRadius = "14px";
+    navList.style.gap = "18px";
+  } else {
+    hamburger.style.display = "none";
+    navList.style.display = "flex";
+    navList.style.position = "static";
+    navList.style.flexDirection = "row";
+    navList.classList.remove("show-menu");
+  }
+}
+
+/* Force show menu when toggled */
+const style = document.createElement("style");
+style.innerHTML = `
+  .show-menu {
+    display: flex !important;
+  }
+`;
+document.head.appendChild(style);
+
+/* Init */
+responsiveNav();
+window.addEventListener("resize", responsiveNav);
+</script>
+
+
+</body>
+</html>
+<script>
+    function requireItem(productName) {
+        alert(productName + " has been required!");
+    }
+</script>

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divine Paletts – Galleries</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="Gallery.css">
+   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+    cursor: none;
+}
+             nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            width: 100%;
+            z-index: 1000;
+            transition: 0.5s;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+}
+        
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+        }
+body{
+    background: var(--bg);
+    color: var(--text);
+}
+
+:root{
+  --accent: #7c1e07;
+    --bg:#0e0e0e;
+    --card:#161616;
+    --text:#ffffff;
+    --muted:#bdbdbd;
+}
+.light{
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --text:#111111;
+    --muted:#555555;
+}
+.section-desc{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 70px;
+    color:var(--muted);
+    line-height:1.8;
+}
+      .toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+}.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+}
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+.modal-box h3{
+    font-size:28px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.gallery-header{
+    text-align:center;
+    padding:90px 10% 60px;
+}
+
+.gallery-header h1{
+    letter-spacing:8px;
+    font-size:40px;
+    margin-bottom:30px;
+}
+
+.gallery-header p{
+    max-width:800px;
+    margin:0 auto;
+    line-height:1.8;
+    color:#444;
+}
+
+
+.divider{
+    width:100%;
+    height:1px;
+    background:#000;
+    margin:60px 0;
+    opacity:0.15;
+}
+
+
+.locations{
+    text-align:center;
+    letter-spacing:3px;
+    font-size:15px;
+    margin-bottom:70px;
+}
+
+
+.gallery-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:40px;
+    padding:0 8% 100px;
+}
+
+
+.gallery-card{
+    position:relative;
+    height:420px;
+    overflow:hidden;
+    cursor:pointer;
+}
+
+
+.gallery-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s ease;
+}
+
+.gallery-card:hover img{
+    transform:scale(1.15);
+}
+
+.gallery-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,0.6);
+    display:flex;
+    align-items:flex-end;
+    padding:30px;
+    opacity:0;
+    transition:0.5s ease;
+}
+
+.gallery-card:hover .gallery-overlay{
+    opacity:1;
+}
+
+
+.gallery-content{
+    color:#fff;
+}
+
+.gallery-content h3{
+    font-size:22px;
+    margin-bottom:8px;
+    letter-spacing:1px;
+}
+
+.gallery-content p{
+    font-size:14px;
+    line-height:1.6;
+    opacity:0.9;
+}
+.close{
+    margin-top:25px;
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:25px;
+    background:#333;
+    cursor:pointer;
+}
+
+@media(max-width:1000px){
+    .gallery-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:600px){
+    .gallery-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+ <main>
+  <div id="cursor"></div>
+        <nav>
+        <div id="logo">
+            <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Paletts">
+        </div>
+        <ul>
+        <li class="dropdown">
+    <a href="index.html">Artworks ▾</a>
+    <ul class="dropdown-menu">
+        <li><a href="abstractart.html">Abstract Painting</a></li>
+        <li><a href="flower.html">Flower Painting</a></li>
+        <li><a href="nature.html">Nature Painting </a></li>
+        <li><a href="landscape.html">Landscape Painting</a></li>
+        <li><a href="figurative.html">Figurative Painting</a></li>
+        <li><a href="religion.html">Religious Painting</a></li>
+    </ul>
+</li>
+        <li><a href="Artist.html">Artists</a></li>
+        <li><a href="Brushes.html">Brushes</a></li>
+        <li><a href="Exibition&Events.html">Exhibitions & Events</a></li>
+        <li><a href="Gallery2.html">Galleries</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="About E-Project.html">About Us</a></li>
+        <li><a href="#" class="inquire-btn">Add to Cart</a></li>
+        </ul>
+        </nav>
+  <main>
+  <div class="toggle" id="toggle">🌙</div>
+<section class="gallery-header">
+<h1>G A L L E R I E S</h1>
+
+<p>
+Divine Paletts Gallery represents a global vision of contemporary art,
+connecting cultures through immersive gallery spaces across the world.
+Each location reflects creativity, craftsmanship, and artistic excellence.
+</p>
+
+<div class="divider"></div>
+
+<div class="locations">
+NEW YORK / LONDON / DUBAI / PARIS / MILAN / TOKYO / MALDIVES / LOS ANGELES
+</div>
+</section>
+
+<section class="gallery-grid">
+
+
+<div class="gallery-card">
+<img src="Assets/Place1.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>New York</h3>
+<p>
+Our flagship gallery in New York showcases bold contemporary works,
+bringing together visionary artists and collectors from around the globe.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place2.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>London</h3>
+<p>
+Located in the heart of London, this space blends modern elegance
+with timeless artistic expression.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place3.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Dubai</h3>
+<p>
+A luxurious destination for global art, our Dubai gallery reflects
+innovation, culture, and modern creativity.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place4.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Paris</h3>
+<p>
+Inspired by artistic heritage, the Paris gallery celebrates refined
+contemporary art in a classic European setting.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place5.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Milan</h3>
+<p>
+Where design meets art — Milan showcases sophisticated visual stories
+and innovative artistic visions.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place6.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Tokyo</h3>
+<p>
+A fusion of tradition and modernity, Tokyo presents immersive artworks
+that reflect cutting-edge creativity.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place7.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Maldives</h3>
+<p>
+An exclusive art retreat surrounded by nature, blending serenity with
+artistic luxury.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place8.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Los Angeles</h3>
+<p>
+A creative hub celebrating bold visuals, cinematic storytelling,
+and modern artistic expression.
+</p>
+</div>
+</div>
+</div>
+
+
+<div class="gallery-card">
+<img src="Assets/Place9.webp">
+<div class="gallery-overlay">
+<div class="gallery-content">
+<h3>Dubai</h3>
+<p>
+A creative hub celebrating bold visuals, cinematic storytelling,
+and modern artistic expression.
+</p>
+</div>
+</div>
+</div>
+</main>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Pallets Logo">
+      <p>Connecting art, artists, and collectors worldwide.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <a href="Artist.html">Artists</a>
+      <a href="Brushes.html">Brushes</a>
+      <a href="Gallery2.html">Galleries</a>
+      <a href="Exibition&Events.html">Exhibitions & Events</a>
+      <a href="About E-Project.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="Contact.html">FAQs</a>
+      <a href="Terms & Conditions.html\">Terms & Conditions</a>
+      <a href="privacy policy .html">Privacy Policy</a>
+    </div>
+
+    <!-- CONNECT (MISSING SECTION) -->
+   <div class="footer-section social">
+  <h4>Connect</h4>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</div>
+    <!-- Message -->
+    <div class="footer-section">
+      <h4>Send a Message</h4>
+      <textarea placeholder="Write your message..."></textarea> <br><br>
+      <button>Send</button>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 Divine Pallets. All Rights Reserved.
+  </p>
+</footer>
+</section>
+<div class="modal" id="modal">
+<div class="modal-box">
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<div class="close" id="close">Close</div>
+</div>
+</div>
+
+<script>
+
+document.getElementById("toggle").onclick=()=>{
+    document.body.classList.toggle("light");
+};
+const cards=document.querySelectorAll(".art-card");
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+
+
+const modal=document.getElementById("modal");
+const mName=document.getElementById("mName");
+const mRole=document.getElementById("mRole");
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        modal.style.display="flex";
+        mName.innerText=card.dataset.name;
+        mRole.innerText=card.dataset.role;
+    };
+});
+
+document.getElementById("close").onclick=()=>{
+    modal.style.display="none";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+cards.forEach(card => {
+  const btn = document.createElement("button");
+  btn.innerText = "Add to Cart";
+  btn.className = "add-to-cart";
+
+  btn.onclick = (e) => {
+    e.stopPropagation(); // prevents modal opening
+    alert("Added to cart!");
+  };
+
+  card.querySelector(".card-content").appendChild(btn);
+});
+
+</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+         document.querySelectorAll('a, .art-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            item.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+    </script>
+
+</body>
+</html>

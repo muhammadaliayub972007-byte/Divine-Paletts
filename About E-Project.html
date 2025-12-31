@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Divine Paletts | About Us</title>
+  <link rel="stylesheet" href="About E-Project.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+       *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+    cursor: none;
+      box-sizing:border-box
+}
+  
+    :root{
+      --accent:#b88a44;
+      --bg:#f5f6f7;
+      --card:#ffffff;
+      --muted:#6b6f76;
+      --radius:14px;
+    }
+       nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            width: 100%;
+            z-index: 1000;
+            transition: 0.5s;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+}
+        
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+        }
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+:root{
+  --accent: #7c1e07;
+    --bg:#0e0e0e;
+    --card:#161616;
+    --text:#ffffff;
+    --muted:#bdbdbd;
+}
+
+.light{
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --text:#111111;
+    --muted:#555555;
+}
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+.section-desc{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 70px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+
+      .toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+    
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+}
+
+.modal-box h3{
+    font-size:28px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:10px;
+}
+.close{
+    margin-top:25px;
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:25px;
+    cursor:pointer;
+}
+ footer {
+            padding: 60px;
+            text-align: center;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+    
+    body{
+      margin:0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .hero{
+      height:66vh; min-height:360px; display:grid; place-items:center; position:relative; overflow:hidden;
+      border-bottom-left-radius:20px; border-bottom-right-radius:20px;
+    }
+    .hero__bg{position:absolute;inset:0;background-image: url(Assets/house\ of\ art.jpg); alt:center;transform:translateZ(0);will-change:transform}
+    .hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0.25),rgba(0,0,0,0.45))}
+    .hero__content{position:relative;z-index:2;text-align:center;padding:20px;max-width:900px}
+    .hero h1{font-family:'Playfair Display',serif;margin:0;font-size:clamp(28px,4.5vw,48px);letter-spacing:2px}
+    .hero p{margin-top:12px;font-weight:500}
+
+   
+    main{width:90%;max-width:1100px;margin:32px auto 80px}
+    .card{background:var(--card);padding:28px;border-radius:var(--radius);box-shadow:0 6px 18px rgba(31,31,31,0.06);margin-bottom:26px;opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.9,.3,1)}
+    .card.visible{opacity:1;transform:none}
+    .card h2{margin:0 0 6px 0;font-family:'Playfair Display',serif;font-size:22px}
+    .muted{color:var(--muted);font-size:14px}
+
+    .grid{
+      display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:start;
+    }
+    .grid .panel{background:transparent}
+    .map-img{width:100%;height:220px;object-fit:cover;border-radius:10px;border:1px solid rgba(10,10,10,0.04)}
+
+    
+    .story{display:grid;grid-template-columns:320px 1fr;gap:28px;align-items:center}
+    .portrait{width:100%;border-radius:12px;height:380px;object-fit:cover}
+    .portrait-name{text-align:center;margin-top:10px;font-weight:600}
+
+  
+    @media (max-width:900px){
+      .grid{grid-template-columns:1fr}
+      .story{grid-template-columns:1fr}
+      .portrait{height:320px}
+      .nav-inner{padding:10px}
+    }
+
+    .diamond{position:fixed;right:14px;bottom:60px;width:64px;height:64px;transform:rotate(45deg);background:linear-gradient(135deg,#fff, #f3f3f4);border-radius:6px;box-shadow:0 6px 20px rgba(30,30,30,0.06)}
+
+
+    @keyframes floaty{from{transform:translateY(0)}50%{transform:translateY(-8px)}to{transform:translateY(0)}}
+    .diamond{animation:floaty 4s ease-in-out infinite}
+
+    
+    .lead{color:#444;line-height:1.6}
+    .accent{color:var(--accent)}
+
+  </style>
+</head>
+<body>
+  <div id="cursor"></div>
+    <nav>
+        <div id="logo">
+            <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Paletts">
+        </div>
+        <ul>
+        <li class="dropdown">
+    <a href="index.html">Artworks ▾</a>
+    <ul class="dropdown-menu">
+        <li><a href="abstractart.html">Abstract Painting</a></li>
+        <li><a href="flower.html">Flower Painting</a></li>
+        <li><a href="nature.html">Nature Painting </a></li>
+        <li><a href="landscape.html">Landscape Painting</a></li>
+        <li><a href="figurative.html">Figurative Painting</a></li>
+        <li><a href="religion.html">Religious Painting</a></li>
+    </ul>
+</li>
+        <li><a href="Artist.html">Artists</a></li>
+        <li><a href="Brushes.html">Brushes</a></li>
+        <li><a href="Exibition&Events.html">Exhibitions & Events</a></li>
+        <li><a href="Gallery2.html">Galleries</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="About E-Project.html">About Us</a></li>
+        <li><a href="#" class="inquire-btn">Add to Cart</a></li>
+        </ul>
+        </nav>
+  <main>
+  <div class="toggle" id="toggle">🌙</div>
+  <section>
+  <header class="hero" role="banner">
+    <div class="hero__bg" id="heroBg" aria-hidden></div>
+    <div class="hero__overlay" aria-hidden></div>
+
+    <div class="hero__content">
+      <h1>From Gallery to House of Art</h1>
+      <p class="lead">Curating contemporary & timeless pieces — made for living rooms, offices, and the heart.</p>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="card" data-reveal>
+      <h2>About Divine Paletts</h2>
+      <p class="muted">A thoughtfully curated art studio & gallery</p>
+
+      <div class="grid" style="margin-top:18px">
+        <div class="panel">
+          <h3 style="margin-top:0">Our Mission</h3>
+          <p class="lead">Divine Paletts connects people with art that matters. We search the globe for voices that speak in color, texture and narrative — then bring them into spaces where they'll be seen and loved.</p>
+
+          <ul style="margin-top:12px;color:var(--muted)">
+            <li>Curated exhibitions and limited editions</li>
+            <li>Artist collaborations & commissions</li>
+            <li>Home curation & advisory services</li>
+          </ul>
+        </div>
+
+        <aside class="panel">
+          <img class="map-img" src="Assets/map.jpg" alt="World map showing Divine Paletts reach" />
+        </aside>
+      </div>
+    </section>
+
+    <section id="story" class="card" data-reveal>
+      <h2>Story Section</h2>
+      <div class="story" style="margin-top:16px">
+        <div>
+          <img class="portrait" src="Assets/catheline.jpg" alt="Founder portrait" />
+          <div class="portrait-name">Cathia Klimovsky</div>
+        </div>
+
+        <div>
+          <p class="lead">The idea behind Divine Paletts started when our founder realized that many homes lacked art that resonated. We set out to change that by mixing contemporary perspectives with classic craftsmanship.</p>
+
+          <p style="color:var(--muted)">We collaborate with artists, studios, and collectors to craft meaningful exhibitions and bespoke pieces. Our selections favour bold use of color, tactile materials, and narratives that invite conversation.</p>
+
+          <p style="margin-top:10px;color:var(--muted)"><strong>Want to work with us?</strong> Reach out at <span class="accent">hello@divinepaletts.example</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="values" class="card" data-reveal>
+      <h2>Values & Approach</h2>
+      <p class="muted">Why collectors and designers trust Divine Paletts</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px">
+        <div style="background:linear-gradient(180deg,#fff,#fbfbfb);padding:16px;border-radius:10px">
+          <strong>Curatorial Rigour</strong>
+          <p class="muted" style="margin:8px 0 0">Each piece is vetted for craft and story.</p>
+        </div>
+        <div style="background:linear-gradient(180deg,#fff,#fbfbfb);padding:16px;border-radius:10px">
+          <strong>Thoughtful Scale</strong>
+          <p class="muted" style="margin:8px 0 0">We match art to space and light.</p>
+        </div>
+        <div style="background:linear-gradient(180deg,#fff,#fbfbfb);padding:16px;border-radius:10px">
+          <strong>Sustainable Practices</strong>
+          <p class="muted" style="margin:8px 0 0">We prioritize responsibly sourced materials.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="card" data-reveal>
+      <h2>Get in touch</h2>
+      <p class="muted">For commissions, press or partnerships</p>
+      <form style="display:flex;flex-direction:column;gap:10px;margin-top:12px">
+        <input type="text" placeholder="Your name" style="padding:12px;border-radius:8px;border:1px solid #e6e6e9">
+        <input type="email" placeholder="Email" style="padding:12px;border-radius:8px;border:1px solid #e6e6e9">
+        <textarea rows="4" placeholder="Message" style="padding:12px;border-radius:8px;border:1px solid #e6e6e9"></textarea>
+        <button type="submit" style="padding:12px;border-radius:8px;border:0;background:var(--accent);color:white;font-weight:700;cursor:pointer">Send</button>
+      </form>
+    </section>
+</section>
+  </main> 
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Pallets Logo">
+      <p>Connecting art, artists, and collectors worldwide.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <a href="Artist.html">Artists</a>
+      <a href="Brushes.html">Brushes</a>
+      <a href="Gallery2.html">Galleries</a>
+      <a href="Exibition&Events.html">Exhibitions & Events</a>
+      <a href="About E-Project.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="Contact.html">FAQs</a>
+      <a href="Terms & Conditions.html">Terms & Conditions</a>
+      <a href="privacy policy .html">Privacy Policy</a>
+    </div>
+
+    <!-- CONNECT (MISSING SECTION) -->
+   <div class="footer-section social">
+  <h4>Connect</h4>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</div>
+    <!-- Message -->
+    <div class="footer-section">
+      <h4>Send a Message</h4>
+      <textarea placeholder="Write your message..."></textarea><br><br>
+      <button>Send</button>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 Divine Pallets. All Rights Reserved.
+  </p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<div class="close" id="close">Close</div>
+</div>
+</div>
+
+<script>
+
+document.getElementById("toggle").onclick=()=>{
+    document.body.classList.toggle("light");
+};
+const cards=document.querySelectorAll(".art-card");
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+
+
+const modal=document.getElementById("modal");
+const mName=document.getElementById("mName");
+const mRole=document.getElementById("mRole");
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        modal.style.display="flex";
+        mName.innerText=card.dataset.name;
+        mRole.innerText=card.dataset.role;
+    };
+});
+
+document.getElementById("close").onclick=()=>{
+    modal.style.display="none";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+cards.forEach(card => {
+  const btn = document.createElement("button");
+  btn.innerText = "Add to Cart";
+  btn.className = "add-to-cart";
+
+  btn.onclick = (e) => {
+    e.stopPropagation(); // prevents modal opening
+    alert("Added to cart!");
+  };
+
+  card.querySelector(".card-content").appendChild(btn);
+});
+
+</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+         document.querySelectorAll('a, .art-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            item.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+    </script>
+
+  <script>
+    
+    const heroBg = document.getElementById('heroBg');
+    window.addEventListener('scroll', () => {
+      const scrolled = window.scrollY;
+      heroBg.style.transform = 'translateY(' + (scrolled * 0.12) + 'px) scale(1.06)';
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      })
+    }, {threshold:0.12});
+
+    document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
+
+    document.querySelectorAll('form').forEach(f=>{
+      f.addEventListener('submit', (e)=>{
+        e.preventDefault();
+        const btn = f.querySelector('button');
+        btn.textContent = 'Sending…'; btn.disabled = true;
+        setTimeout(()=>{ btn.textContent='Sent — thank you'; }, 900);
+      })
+    })
+  </script>
+</body>
+</html>

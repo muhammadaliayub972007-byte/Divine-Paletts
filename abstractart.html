@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Paletts | Abstract Painting's</title>
+    <link rel="stylesheet" href="abstractart.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+    <style>
+      *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+    cursor: none;
+}
+       nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            width: 100%;
+            z-index: 1000;
+            transition: 0.5s;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+}
+        
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+        }
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+:root{
+  --accent: #7c1e07;
+    --bg:#0e0e0e;
+    --card:#161616;
+    --text:#ffffff;
+    --muted:#bdbdbd;
+}
+
+.light{
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --text:#111111;
+    --muted:#555555;
+}
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+.section-desc{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 70px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+
+      .toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+    
+}
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+}
+
+.modal-box h3{
+    font-size:28px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:10px;
+}
+.close{
+    margin-top:25px;
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:25px;
+    background:#333;
+    cursor:pointer;
+}
+ footer {
+            padding: 60px;
+            text-align: center;
+            background: #1a1a1a;
+            color: #777;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+        }
+
+@media(max-width:900px){
+    .acrylic-section{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:550px){
+    .acrylic-section{grid-template-columns:1fr;}
+}
+    </style>
+</head>
+<body>
+  <div id="cursor"></div>
+    <nav>
+        <div id="logo">
+            <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Paletts">
+        </div>
+        <ul>
+        <li class="dropdown">
+    <a href="index.html">Artworks ▾</a>
+    <ul class="dropdown-menu">
+        <li><a href="abstractart.html">Abstract Painting</a></li>
+        <li><a href="flower.html">Flower Painting</a></li>
+        <li><a href="nature.html">Nature Painting </a></li>
+        <li><a href="landscape.html">Landscape Painting</a></li>
+        <li><a href="figurative.html">Figurative Painting</a></li>
+        <li><a href="religion.html">Religious Painting</a></li>
+    </ul>
+</li>
+        <li><a href="Artist.html">Artists</a></li>
+        <li><a href="Brushes.html">Brushes</a></li>
+        <li><a href="Exibition&Events.html">Exhibitions & Events</a></li>
+        <li><a href="Gallery2.html">Galleries</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="About E-Project.html">About Us</a></li>
+        <li><a href="#" class="inquire-btn">Add to Cart</a></li>
+        </ul>
+        </nav>
+  <main>
+  <div class="toggle" id="toggle">🌙</div>
+  <section>
+<div class="acrylic-section">
+  <h2 class="section-title">Acrylic</h2>
+
+  <div class="cards-grid">
+    <div class="art-card">
+      <img src="assets/steve-johnson-IGwzI8AL98g-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Grid Pulse</h3>
+        <p>PKR; 70,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/massimo-virgilio-0pvtnqLYXe0-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Yellow Vortex</h3>
+        <p>PKR; 30,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/tim-mossholder-L7LF88Dzhus-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Prism Shard</h3>
+        <p>PKR; 34,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/steve-johnson-x4iP2RKzIdM-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Warm Tides</h3>
+        <p>PKR; 24,500</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/andrzej-kmQaUTIuaqs-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Fluid Flow</h3>
+        <p>PKR; 90,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/steve-johnson-DXXnv6jK6A8-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Neon Path</h3>
+        <p>PKR; 80,000</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="acrylic-section">
+  <h2 class="section-title">Canvas</h2>
+
+  <div class="cards-grid">
+    <div class="art-card">
+      <img src="assets/engin-akyurt-_xN0rVSgfks-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>River Haze</h3>
+        <p>PKR; 76,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/scott-rodgerson-3nFSTdkEj0I-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Peak Lake</h3>
+        <p>PKR; 29,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/fons-heijnsbroek-GkYHqMxEak0-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Forest Path</h3>
+        <p>PKR; 71,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/jane-boyd-ece-workshops-HIuiU7lqxj0-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Amber Woods</h3>
+        <p>PKR; 86,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/steve-johnson-cVK5UR-vPZ0-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Sunlit Birch</h3>
+        <p>PKR; 50,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/fons-heijnsbroek-CdNLWVVuF1M-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Pale Gorge</h3>
+        <p>PKR; 39,000</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="acrylic-section">
+  <h2 class="section-title">Paper</h2>
+
+  <div class="cards-grid">
+    <div class="art-card">
+      <img src="assets/krakograff-textures-u3rUIP11jnY-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Split Angle</h3>
+        <p>PKR; 43,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/steve-johnson-Fbfqzk9ZgVA-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Citrus Wash</h3>
+        <p>PKR; 36,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/bekky-bekks-OIwTk9unb7k-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Lilac Static</h3>
+        <p>PKR; 66,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/kelly-sikkema-HHtzGcZkRZY-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Tile Stack</h3>
+        <p>PKR; 90,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/steve-johnson-QcmfTb-i3ko-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Urban Grid</h3>
+        <p>PKR; 38,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/jon-bagnato-uCtPDeM7_ZA-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Sky Drift</h3>
+        <p>PKR; 48,000</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="acrylic-section">
+  <h2 class="section-title">OHP sheet</h2>
+
+  <div class="cards-grid">
+    <div class="art-card">
+      <img src="assets/bekky-bekks-o8-SlKXB0WM-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Arzue Tag</h3>
+        <p>PKR; 73,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/marija-zaric-LvqfPkcpjLA-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Neon V</h3>
+        <p>PKR; 37,500</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/marija-zaric-Naz9xedZdcA-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Pink Dot</h3>
+        <p>PKR; 24,500</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/a-chosen-soul-mLwAzX9iEHo-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Wavy Core</h3>
+        <p>PKR; 70,900</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/steve-johnson-pdvMlijuGe0-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Lemon Drip</h3>
+        <p>PKR; 46,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/tanya-barrow-yTMUliHcThw-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Brick Bloom</h3>
+        <p>PKR; 21,000</p>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="acrylic-section">
+  <h2 class="section-title">Fabric</h2>
+
+  <div class="cards-grid">
+    <div class="art-card">
+      <img src="assets/marija-zaric-ygKnVJ53Nb8-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Azure Ridge</h3>
+        <p>PKR; 190,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/jim-ofisia-H4kXwVfl_O0-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Rust Pillar</h3>
+        <p>PKR; 38,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/jason-leung-eOB9662RwaU-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Golden Flora</h3>
+        <p>PKR; 67,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/jan-kopriva-DkkZzDTRHIA-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Mesh Glow</h3>
+        <p>PKR; 89,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/tiago-francisco-8IUCTCMJPzg-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Static Spray</h3>
+        <p>PKR; 77,000</p>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <img src="assets/hakan-kirkan-bkLuit51gGo-unsplash.jpg" alt="">
+      <div class="card-content">
+        <h3>Cloud Swirl</h3>
+        <p>PKR; 55,000</p>
+      </div>
+    </div>
+  </div>
+</div>
+ </section>
+ </main>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Pallets Logo">
+      <p>Connecting art, artists, and collectors worldwide.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <a href="Artist.html">Artists</a>
+      <a href="Brushes.html">Brushes</a>
+      <a href="Gallery2.html">Galleries</a>
+      <a href="Exibition&Events.html">Exhibitions & Events</a>
+      <a href="About E-Project.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="Contact.html">FAQs</a>
+      <a href="Terms & Conditions.html">Terms & Conditions</a>
+      <a href="privacy policy .html">Privacy Policy</a>
+    </div>
+
+    <!-- CONNECT (MISSING SECTION) -->
+   <div class="footer-section social">
+  <h4>Connect</h4>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</div>
+    <!-- Message -->
+    <div class="footer-section">
+      <h4>Send a Message</h4>
+      <textarea placeholder="Write your message..."></textarea> <br> <br>
+      <button>Send</button>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 Divine Pallets. All Rights Reserved.
+  </p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-box">
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<div class="close" id="close">Close</div>
+</div>
+</div>
+<script>
+
+document.getElementById("toggle").onclick=()=>{
+    document.body.classList.toggle("light");
+};
+const cards=document.querySelectorAll(".art-card");
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+
+
+const modal=document.getElementById("modal");
+const mName=document.getElementById("mName");
+const mRole=document.getElementById("mRole");
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        modal.style.display="flex";
+        mName.innerText=card.dataset.name;
+        mRole.innerText=card.dataset.role;
+    };
+});
+
+document.getElementById("close").onclick=()=>{
+    modal.style.display="none";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+cards.forEach(card => {
+  const btn = document.createElement("button");
+  btn.innerText = "Add to Cart";
+  btn.className = "add-to-cart";
+
+  btn.onclick = (e) => {
+    e.stopPropagation(); // prevents modal opening
+    alert("Added to cart!");
+  };
+
+  card.querySelector(".card-content").appendChild(btn);
+});
+
+</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+         document.querySelectorAll('a, .art-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            item.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+    </script>
+<script>
+/* ===== RESPONSIVE NAVBAR (JS ONLY) ===== */
+
+const nav = document.querySelector("nav");
+const navList = nav.querySelector("ul");
+
+/* Create hamburger */
+const burger = document.createElement("div");
+burger.innerHTML = "☰";
+burger.style.fontSize = "24px";
+burger.style.cursor = "pointer";
+burger.style.color = "#fff";
+burger.style.display = "none";
+burger.style.zIndex = "10001";
+
+nav.appendChild(burger);
+
+/* Toggle menu */
+burger.onclick = () => {
+  navList.classList.toggle("open");
+};
+
+/* Resize handler */
+function handleResize() {
+  if (window.innerWidth <= 900) {
+    burger.style.display = "block";
+    navList.style.display = "none";
+    navList.style.flexDirection = "column";
+    navList.style.position = "absolute";
+    navList.style.top = "80px";
+    navList.style.right = "5%";
+    navList.style.background = "rgba(0,0,0,0.95)";
+    navList.style.padding = "20px";
+    navList.style.borderRadius = "12px";
+    navList.style.width = "260px";
+  } else {
+    burger.style.display = "none";
+    navList.style.display = "flex";
+    navList.classList.remove("open");
+    navList.style.position = "static";
+    navList.style.flexDirection = "row";
+    navList.style.background = "transparent";
+  }
+}
+
+/* Open class fix */
+const style = document.createElement("style");
+style.innerHTML = `
+  ul.open {
+    display: flex !important;
+  }
+`;
+document.head.appendChild(style);
+
+/* Init */
+handleResize();
+window.addEventListener("resize", handleResize);
+</script>
+</body>
+</html>

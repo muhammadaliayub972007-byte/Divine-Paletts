@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Divine Paletts | Meet Our Artists</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="Artist.css">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+    cursor: none;
+}
+             nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            width: 100%;
+            z-index: 1000;
+            transition: 0.5s;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+}
+        
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+        }
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+:root{
+     --accent: #7c1e07;
+    --bg:#0e0e0e;
+    --card:#161616;
+    --text:#ffffff;
+    --muted:#bdbdbd;
+}
+
+.light{
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --text:#111111;
+    --muted:#555555;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+
+.toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+}
+
+
+.artists-section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.section-desc{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 70px;
+    color:var(--muted);
+    line-height:1.8;
+}
+
+
+.artists-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:35px;
+}
+
+
+.artist-card{
+    position:relative;
+    height:400px;
+    border-radius:22px;
+    overflow:hidden;
+    cursor:pointer;
+    opacity:0;
+    transform:translateY(40px);
+    transition:0.6s ease;
+}
+
+.artist-card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+
+.artist-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:1s ease;
+}
+
+.artist-card:hover img{
+    transform:scale(1.18);
+}
+
+
+.artist-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top, rgba(0,0,0,0.85), transparent 60%);
+}
+
+
+.artist-info{
+    position:absolute;
+    bottom:-120px;
+    width:100%;
+    text-align:center;
+    padding:25px;
+    transition:0.5s ease;
+    z-index:2;
+}
+
+.artist-card:hover .artist-info{
+    bottom:25px;
+}
+
+.artist-info h3{
+    font-size:22px;
+}
+
+.artist-info p{
+    font-size:14px;
+    color:#ddd;
+    margin:6px 0 12px;
+}
+
+
+.socials{
+    display:flex;
+    justify-content:center;
+    gap:15px;
+}
+
+.socials span{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.15);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:14px;
+}
+
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+}
+
+.modal-box h3{
+    font-size:28px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+.close{
+    margin-top:25px;
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:25px;
+    background:#333;
+    cursor:pointer;
+}
+
+
+@media(max-width:900px){
+    .artists-grid{grid-template-columns:repeat(2,1fr);}
+}
+
+@media(max-width:550px){
+    .artists-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+ <main>
+  <div id="cursor"></div>
+        <nav>
+        <div id="logo">
+            <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Paletts">
+        </div>
+        <ul>
+        <li class="dropdown">
+    <a href="index.html">Artworks ▾</a>
+    <ul class="dropdown-menu">
+        <li><a href="abstractart.html">Abstract Painting</a></li>
+        <li><a href="flower.html">Flower Painting</a></li>
+        <li><a href="nature.html">Nature Painting </a></li>
+        <li><a href="landscape.html">Landscape Painting</a></li>
+        <li><a href="figurative.html">Figurative Painting</a></li>
+        <li><a href="religion.html">Religious Painting</a></li>
+    </ul>
+</li>
+        <li><a href="Artist.html">Artists</a></li>
+        <li><a href="Brushes.html">Brushes</a></li>
+        <li><a href="Exibition&Events.html">Exhibitions & Events</a></li>
+        <li><a href="Gallery2.html">Galleries</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="About E-Project.html">About Us</a></li>
+        <li><a href="#" class="inquire-btn">Add to Cart</a></li>
+        </ul>
+        </nav>
+  <main>
+  <div class="toggle" id="toggle">🌙</div>
+
+<section class="artists-section">
+
+<h2 class="section-title">Meet Our Artists</h2>
+<p class="section-desc">
+Our creative team is built with passionate artists, designers, and visionaries who
+blend imagination with strategy to deliver visually stunning experiences for brands worldwide.
+</p>
+
+<div class="artists-grid">
+
+<div class="artist-card" data-name="Alex Morgan" data-role="Digital Artist">
+<img src="Assets/Place1.avif">
+<div class="artist-info">
+<h3>Alex Morgan</h3>
+<p>Digital Artist</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="Josh Phillipe" data-role="Visual Designer">
+<img src="Assets/Place2.avif">
+<div class="artist-info">
+<h3>Josh Phillipe</h3>
+<p>Visual Designer</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="David Beckham" data-role="3D Artist">
+<img src="Assets/Place3.avif">
+<div class="artist-info">
+<h3>David Beckham</h3>
+<p>3D Artist</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="Andrew Tate" data-role="Visual Designer">
+<img src="Assets/Place4.avif">
+<div class="artist-info">
+<h3>Andrew Tate</h3>
+<p>Visual Designer</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="Josh Hazelwood" data-role="3D Artist">
+<img src="Assets/Place5.avif">
+<div class="artist-info">
+<h3>Josh Hazelwood</h3>
+<p>3D Artist</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="Michael Dogget" data-role="3D Artist">
+<img src="Assets/Place6.avif">
+<div class="artist-info">
+<h3>Michael Dogget</h3>
+<p>3D Artist</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+
+<div class="artist-card" data-name="Jack Wills" data-role="Visual Designer">
+<img src="Assets/Place7.avif">
+<div class="artist-info">
+<h3>Jack Wills</h3>
+<p>Visual Designer</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="Jordan Cox" data-role="3D Artist">
+<img src="Assets/Place8.avif">
+<div class="artist-info">
+<h3>Jordan Cox</h3>
+<p>3D Artist</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+<div class="artist-card" data-name="David Willey" data-role="3D Artist">
+<img src="Assets/Place9.avif">
+<div class="artist-info">
+<h3>David Willey</h3>
+<p>3D Artist</p>
+<div class="socials"><span>IG</span><span>BE</span><span>IN</span></div>
+</div>
+</div>
+
+</div>
+</section>
+</main>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Pallets Logo">
+      <p>Connecting art, artists, and collectors worldwide.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <a href="Artist.html">Artists</a>
+      <a href="Brushes.html">Brushes</a>
+      <a href="Gallery2.html">Galleries</a>
+      <a href="Exibition&Events.html">Exhibitions & Events</a>
+      <a href="About E-Project.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="Contact.html">FAQs</a>
+      <a href="Terms & Conditions.html">Terms & Conditions</a>
+      <a href="privacy policy .html">Privacy Policy</a>
+    </div>
+
+    <!-- CONNECT (MISSING SECTION) -->
+   <div class="footer-section social">
+  <h4>Connect</h4>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</div>
+    <!-- Message -->
+    <div class="footer-section">
+      <h4>Send a Message</h4>
+      <textarea placeholder="Write your message..."></textarea> <br> <br>
+      <button>Send</button>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 Divine Pallets. All Rights Reserved.
+  </p>
+</footer>
+<div class="modal" id="modal">
+<div class="modal-box">
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<div class="close" id="close">Close</div>
+</div>
+</div>
+
+<script>
+
+document.getElementById("toggle").onclick=()=>{
+    document.body.classList.toggle("light");
+};
+
+
+const cards=document.querySelectorAll(".artist-card");
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+
+
+const modal=document.getElementById("modal");
+const mName=document.getElementById("mName");
+const mRole=document.getElementById("mRole");
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        modal.style.display="flex";
+        mName.innerText=card.dataset.name;
+        mRole.innerText=card.dataset.role;
+    };
+});
+
+document.getElementById("close").onclick=()=>{
+    modal.style.display="none";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+         document.querySelectorAll('a, .art-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            item.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+    </script>
+</body>
+</html>

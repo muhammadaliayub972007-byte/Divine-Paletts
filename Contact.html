@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divine Paletts | Contact Us</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+      <link rel="stylesheet" href="Contact.css">
+    
+    <style>
+ *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Poppins", Arial, sans-serif;
+    cursor: none;
+}
+             nav {
+            padding: 30px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; 
+            width: 100%;
+            z-index: 1000;
+            transition: 0.5s;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+}
+        
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--white);
+            font-weight: 300;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            display: flex;
+        }
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+:root{
+     --accent: #7c1e07;
+    --bg:#0e0e0e;
+    --card:#161616;
+    --text:#ffffff;
+    --muted:#bdbdbd;
+}
+
+.light{
+    --bg:#f4f4f4;
+    --card:#ffffff;
+    --text:#111111;
+    --muted:#555555;
+}
+
+body{
+    background:var(--bg);
+    color:var(--text);
+    transition:0.4s;
+}
+
+
+.toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+}
+
+.section-desc{
+    text-align:center;
+    max-width:750px;
+    margin:0 auto 70px;
+    color:var(--muted);
+    line-height:1.8;
+}
+      .toggle{
+    position:fixed;
+    top:20px;
+    right:30px;
+    padding:10px 18px;
+    border-radius:30px;
+    background:var(--card);
+    cursor:pointer;
+    font-size:14px;
+    z-index:1000;
+}.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.75);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:2000;
+}
+
+.modal-box{
+    background:var(--card);
+    padding:40px;
+    border-radius:25px;
+    width:90%;
+    max-width:450px;
+    text-align:center;
+}
+ #cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease;
+        }
+.modal-box h3{
+    font-size:28px;
+}
+
+.modal-box p{
+    color:var(--muted);
+    margin-top:10px;
+}
+
+
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 40px 0;
+        }
+
+        
+        .header-section {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .header-section h1 {
+            font-size: 2.5em;
+            letter-spacing: 0.8em;
+            text-transform: uppercase;
+            margin-bottom: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .contact-item h3 {
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .contact-item a {
+            color: #111111;
+            text-decoration: none;
+        }
+
+        
+        .form-section {
+            padding-top: 20px;
+        }
+        
+        .form-group { margin-bottom: 20px; display: flex; gap: 20px; }
+        .form-field { flex: 1; display: flex; flex-direction: column; }
+        .form-field input[type="text"], .form-field input[type="email"], .form-field input[type="tel"], .form-field select, .form-field textarea {
+            width: 100%; padding: 10px; border: none; border-bottom: 1px solid #111111; background: none; box-sizing: border-box; font-size: 1em; font-family: inherit;
+        }
+        .form-field textarea { resize: vertical; min-height: 100px; border: 1px solid #111111; }
+        .consent-text { font-size: 0.9em; margin-top: 10px; }
+        .consent-text a { color: #111111; font-weight: bold; }
+        .newsletter-optin { margin: 20px 0; display: flex; align-items: center; }
+        .newsletter-optin input[type="checkbox"] { 
+            appearance: none; width: 40px; height: 20px; border-radius: 10px; background: #ccc; position: relative; cursor: pointer; transition: background 0.3s;
+        }
+        .newsletter-optin input[type="checkbox"]:checked { background: #212121; }
+        .newsletter-optin input[type="checkbox"]::after {
+            content: ''; position: absolute; width: 18px; height: 18px; border-radius: 50%; background: #fff; top: 1px; left: 1px; transition: transform 0.3s;
+        }
+        .newsletter-optin input[type="checkbox"]:checked::after { transform: translateX(20px); }
+        .send-button { text-align: center; margin-top: 30px; }
+        .send-button button {
+            background-color: #212121; color: #ffffff; border: none; padding: 15px 50px; text-transform: uppercase; font-size: 1.1em; cursor: pointer; transition: background-color 0.3s, border 0.3s; letter-spacing: 0.1em;
+        }
+        .send-button button:hover { background-color: #333333; border: 1px solid #ffffff; }
+
+
+        .faq-section {
+            text-align: center;
+            padding-top: 20px;
+        }
+
+        .faq-section h2 {
+            font-size: 2em;
+            letter-spacing: 0.6em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .faq-section p {
+            margin-bottom: 30px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e0e0e0;
+            text-align: left;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            cursor: pointer;
+            font-weight: bold; 
+        }
+        
+        
+        .faq-answer {
+            padding: 0 0 15px 0;
+            line-height: 1.5;
+            font-size: 0.95em;
+            display: none; 
+            color: #555;
+        }
+
+    
+        .faq-plus {
+            font-size: 1.5em;
+            line-height: 1;
+            transition: transform 0.3s;
+        }
+        
+        .faq-question.active .faq-plus {
+            transform: rotate(45deg); 
+        }
+        .faq-question.active {
+             color: #212121;
+        }
+        .close{
+    margin-top:25px;
+    display:inline-block;
+    padding:10px 22px;
+    border-radius:25px;
+    background:#333;
+    cursor:pointer;
+}
+    </style>
+</head>
+<body>
+
+ <main>
+  <div id="cursor"></div>
+        <nav>
+        <div id="logo">
+            <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Paletts">
+        </div>
+        <ul>
+        <li class="dropdown">
+    <a href="index.html">Artworks ▾</a>
+    <ul class="dropdown-menu">
+        <li><a href="abstractart.html">Abstract Painting</a></li>
+        <li><a href="flower.html">Flower Painting</a></li>
+        <li><a href="nature.html">Nature Painting </a></li>
+        <li><a href="landscape.html">Landscape Painting</a></li>
+        <li><a href="figurative.html">Figurative Painting</a></li>
+        <li><a href="religion.html">Religious Painting</a></li>
+    </ul>
+</li>
+        <li><a href="Artist.html">Artists</a></li>
+        <li><a href="Brushes.html">Brushes</a></li>
+        <li><a href="Exibition&Events.html">Exhibitions & Events</a></li>
+        <li><a href="Gallery2.html">Galleries</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="About E-Project.html">About Us</a></li>
+        <li><a href="#" class="inquire-btn">Add to Cart</a></li>
+        </ul>
+        </nav>
+  <main>
+  <div class="toggle" id="toggle">🌙</div>
+
+    <div class="container">
+
+        <header class="header-section">
+           <br> <h1>C O N T A C T</h1>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <h3>Write us</h3>
+                    <p>
+                        Divine Paletts House of Art New York,<br>
+                        645 Fifth Ave,<br>
+                        New York, NY, USA.
+                    </p>
+                </div>
+                <div class="contact-item">
+                    <h3>Email us</h3>
+                    <p><a href="mailto:info@divinepaletts.com">info@divinepaletts.com</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Call us</h3>
+                    <p><a href="tel:+15189923020">+1-518-992-3020</a></p>
+                </div>
+            </div>
+        </header>
+
+        <hr>
+
+        <section class="form-section">
+            <p style="text-align: center;">Have a question? You may find an answer in our FAQs. But you can also contact us:</p>
+
+            <form action="#" method="POST">
+                <p style="font-size: 0.9em;">* Required information</p>
+
+                <div class="form-group">
+                    <div class="form-field">
+                        <input type="text" id="firstName" name="firstName" required placeholder="First Name*">
+                    </div>
+                    <div class="form-field">
+                        <input type="text" id="lastName" name="lastName" required placeholder="Last Name*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-field">
+                        <input type="email" id="email" name="email" required placeholder="Email*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-field" style="flex: 0 0 100px;">
+                        <select id="countryCode" name="countryCode">
+                            <option value="+92">🇵🇰 +92</option>
+                            <option value="+1">+1 (USA/Canada)</option>
+                            </select>
+                    </div>
+                    <div class="form-field">
+                        <input type="tel" id="phoneNumber" name="phoneNumber" required placeholder="Phone Number*">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-field">
+                        <select id="subject" name="subject" required>
+                            <option value="" disabled selected>Please Select a Subject*</option>
+                            <option value="General">General Inquiry</option>
+                            <option value="Purchase">Purchase Inquiry</option>
+                            <option value="Exhibition">Exhibition Information</option>
+                            <option value="Artist">Artist Submission</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-field">
+                        <textarea id="message" name="message" required placeholder="Message*"></textarea>
+                    </div>
+                </div>
+
+                <p class="consent-text">
+                    By submitting your message, you consent to our <a href="#">Terms & Conditions</a> and acknowledge our <a href="#">Privacy Policy</a>.
+                </p>
+
+                <div class="newsletter-optin">
+                    <input type="checkbox" id="newsletter" name="newsletter" checked>
+                    <label for="newsletter">I'd like to receive future updates and newsletters.</label>
+                </div>
+
+                <div class="send-button">
+                    <button type="submit">S E N D</button>
+                </div>
+            </form>
+        </section>
+
+        <hr>
+
+        <section class="faq-section">
+            <h2>F A Q</h2>
+            <p>Helping you find the information you need — quickly and easily.</p>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What is Divine Paletts? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Founded in 1997 by Cathia Klimovsky, Divine Paletts has grown into a global network of premier art galleries showcasing a diverse group of international artists. Each artist brings a distinctively modern touch to their work. Together, they encapsulate contemporary optimism and a vibrant perspective on life. To delve into the diverse range of artists at Divine Paletts, we invite you to visit our Artist Lobby.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Where are Divine Paletts' galleries located? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Divine Paletts boasts locations worldwide, from London and New York to Maldives and Dubai. To explore all of Divine Paletts' locations, please visit our main Gallery Lobby.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What are Divine Paletts' galleries operating hours? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Each gallery has its own opening hours. We recommend verifying the hours for the specific gallery you plan to visit before your trip.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is there an admission fee to enter Divine Paletts' Galleries? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    All of Divine Paletts' galleries are open to the public, and entry is complimentary (free of charge).
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    What type of art does Divine Paletts showcase? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Divine Paletts focuses on contemporary art, showcasing renowned artists from around the world. Our collection includes paintings, sculptures, and mixed media artworks.
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    Can I purchase artwork from Divine Paletts? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Absolutely! Find the perfect work of art for your space from our curated collection, and let our expert art advisors assist you in making it a part of your story.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Are the galleries accessible to people with disabilities? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Accessibility is our priority. All spaces within our galleries are wheelchair-friendly and accessible to people with disabilities to ensure our art collection is accessible to everyone. Assistance is always available for those who need it because art knows no boundaries.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How can I stay updated on upcoming exhibitions and events? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Embrace the art world's pulse by subscribing to our newsletter, following us on social media, or bookmarking our website. Stay ahead of the curve and immerse yourself in what's new and next at Divine Paletts.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Is photography allowed inside the galleries? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Yes, personal photography is allowed—document your inspirations without the flash or tripods. Share your captured memories and keep the essence of your visit alive.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    How can artists submit their work for consideration? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Artists interested in showcasing their work at Divine Paletts can submit their portfolio using the above contact form while selecting the "Artist Submission" option under 'Please Select a Subject'.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    Does Divine Paletts offer delivery services for purchased artwork? <span class="faq-plus">+</span>
+                </div>
+                <div class="faq-answer">
+                    Experience convenience with our complimentary global shipping for your chosen artwork. At Divine Paletts, every work of art finds its home effortlessly and securely.
+                </div>
+            </div>
+        </section>
+</main>
+    <footer class="footer">
+  <div class="footer-container">
+
+    <!-- Logo -->
+    <div class="footer-logo">
+      <img src="Assets/ChatGPT_Image_Dec_5__2025__12_15_45_AM-removebg-preview.png" alt="Divine Pallets Logo">
+      <p>Connecting art, artists, and collectors worldwide.</p>
+    </div>
+
+    <!-- Explore -->
+    <div class="footer-section">
+      <h4>Explore</h4>
+      <a href="Artist.html">Artists</a>
+      <a href="Brushes.html">Brushes</a>
+      <a href="Gallery2.html">Galleries</a>
+      <a href="Exibition&Events.html">Exhibitions & Events</a>
+      <a href="About E-Project.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-section">
+      <h4>Support</h4>
+      <a href="Contact.html">FAQs</a>
+      <a href="Terms & Conditions.html">Terms & Conditions</a>
+      <a href="privacy policy .html">Privacy Policy</a>
+    </div>
+
+    <!-- CONNECT (MISSING SECTION) -->
+   <div class="footer-section social">
+  <h4>Connect</h4>
+  <div class="social-icons">
+    <a href="#"><i class="fab fa-instagram"></i></a>
+    <a href="#"><i class="fab fa-facebook-f"></i></a>
+    <a href="#"><i class="fab fa-snapchat-ghost"></i></a>
+    <a href="#"><i class="fab fa-youtube"></i></a>
+    <a href="#"><i class="fab fa-twitter"></i></a>
+  </div>
+</div>
+    <!-- Message -->
+    <div class="footer-section">
+      <h4>Send a Message</h4>
+      <textarea placeholder="Write your message..."></textarea> <br> <br>
+      <button>Send</button>
+    </div>
+
+  </div>
+
+  <p class="copyright">
+    © 2025 Divine Pallets. All Rights Reserved.
+  </p>
+</footer>
+    </div>
+    <div class="modal" id="modal">
+<div class="modal-box">
+<h3 id="mName"></h3>
+<p id="mRole"></p>
+<div class="close" id="close">Close</div>
+</div>
+</div>
+
+<script>
+
+document.getElementById("toggle").onclick=()=>{
+    document.body.classList.toggle("light");
+};
+const cards=document.querySelectorAll(".art-card");
+const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.classList.add("show");
+        }
+    });
+},{threshold:0.2});
+cards.forEach(c=>obs.observe(c));
+
+
+const modal=document.getElementById("modal");
+const mName=document.getElementById("mName");
+const mRole=document.getElementById("mRole");
+
+cards.forEach(card=>{
+    card.onclick=()=>{
+        modal.style.display="flex";
+        mName.innerText=card.dataset.name;
+        mRole.innerText=card.dataset.role;
+    };
+});
+
+document.getElementById("close").onclick=()=>{
+    modal.style.display="none";
+};
+modal.onclick=e=>{
+    if(e.target===modal) modal.style.display="none";
+};
+cards.forEach(card => {
+  const btn = document.createElement("button");
+  btn.innerText = "Add to Cart";
+  btn.className = "add-to-cart";
+
+  btn.onclick = (e) => {
+    e.stopPropagation(); // prevents modal opening
+    alert("Added to cart!");
+  };
+
+  card.querySelector(".card-content").appendChild(btn);
+});
+
+</script>
+<script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        
+        AOS.init();
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+         document.querySelectorAll('a, .art-card').forEach(item => {
+            item.addEventListener('mouseenter', () => cursor.style.transform = 'scale(3)');
+            item.addEventListener('mouseleave', () => cursor.style.transform = 'scale(1)');
+        });
+    </script>
+    <script>
+        $(document).ready(function(){
+            $('.faq-question').click(function(){              
+                var answer = $(this).next('.faq-answer');
+                
+                $('.faq-answer').not(answer).slideUp(300);
+                $('.faq-question').not(this).removeClass('active');
+                
+        
+                answer.slideToggle(300);
+                
+            
+                $(this).toggleClass('active');
+                });
+        });
+    </script>
+</body>
+</html>
